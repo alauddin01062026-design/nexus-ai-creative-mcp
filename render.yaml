@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nexus-ai-creative-mcp
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_NAME
+        value: Nexus AI Creative
+      - key: APP_SLUG
+        value: nexus-ai-creative
