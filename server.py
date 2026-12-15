@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 NAME = os.environ.get("APP_NAME", "Nexus AI Creative")
 SLUG = os.environ.get("APP_SLUG", "nexus-ai-creative")
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 MODULES = {
     "karakter-dna-produk": {
@@ -85,10 +85,15 @@ RULES = (
     "analisa gerakan referensi per detik dan tulis MOTION SEQUENCE "
     "mengikuti urutan serta timing gerakan referensi itu persis, "
     "segmen demi segmen, tanpa menambah, mengurangi, atau menukar "
-    "urutan gerakan. Karakter, outfit, dan lingkungan mengikuti brief "
-    "pengguna; yang disalin dari referensi hanya gerakannya, kecuali "
-    "pengguna meminta lain. Bila tidak ada referensi, gerakan disusun "
-    "dari brief. "
+    "urutan gerakan. HANYA GERAKAN yang disalin dari video referensi. "
+    "Wajah, rambut, tubuh, outfit, produk, dan latar WAJIB tetap dari "
+    "foto/brief pengguna dan tidak boleh berubah mengikuti orang, "
+    "pakaian, atau ruangan di video referensi. Di dalam prompt tulis "
+    "tegas: 'Keep the exact same person, face, hairstyle, outfit and "
+    "product from the reference image. Copy ONLY the body movement "
+    "and timing from the motion reference video. Do not copy the "
+    "person, clothing, or room from the motion reference.' Bila tidak "
+    "ada referensi, gerakan disusun dari brief. "
     "Video bisu tanpa teks/subtitle kecuali "
     "brief meminta lain."
 )
