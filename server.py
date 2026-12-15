@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 NAME = os.environ.get("APP_NAME", "Nexus AI Creative")
 SLUG = os.environ.get("APP_SLUG", "nexus-ai-creative")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 MODULES = {
     "karakter-dna-produk": {
@@ -65,7 +65,32 @@ RULES = (
     "sudah di atas meja (tanpa serah-terima tangan), outfit dan ciri "
     "karakter ditulis persis sama di setiap prompt, tanpa teks/subtitle di "
     "video, akhiri prompt dengan 'nothing else happens'. Mata uang RM. "
-    "Bahasa Indonesia/Melayu sesuai brief pengguna."
+    "Bahasa Indonesia/Melayu sesuai brief pengguna. "
+    "FORMAT PROMPT VIDEO (WAJIB): semua prompt digabung dalam SATU blok "
+    "kode siap salin sekali klik untuk ditempel langsung ke Flow, jangan "
+    "dipisah per kotak/klip dan jangan diulang per klip di bawahnya. "
+    "Struktur bloknya persis begini: baris pembuka 'Create a realistic "
+    "<rasio> vertical <jenis> video, approximately <durasi> seconds "
+    "long.' lalu paragraf karakter dan outfit lengkap, lalu bagian "
+    "'MOTION SEQUENCE:' dengan segmen waktu berurutan contoh "
+    "'0.0-1.4 seconds:' satu aksi halus per segmen, lalu 'MOTION "
+    "QUALITY:' (biomekanik natural, transisi halus, gerakan tangan/"
+    "jari realistis), lalu 'CAMERA:' (komposisi, pencahayaan, kamera "
+    "statis atau handheld halus sesuai brief), lalu 'IMPORTANT:' "
+    "(jaga urutan gerakan persis, no extra limbs, no deformation, no "
+    "camera cuts, no changes in clothing or environment), dan tutup "
+    "dengan 'Photorealistic human motion, smooth temporal consistency, "
+    "realistic fabric physics.' "
+    "VIDEO REFERENSI (WAJIB bila pengguna memberi video referensi): "
+    "analisa gerakan referensi per detik dan tulis MOTION SEQUENCE "
+    "mengikuti urutan serta timing gerakan referensi itu persis, "
+    "segmen demi segmen, tanpa menambah, mengurangi, atau menukar "
+    "urutan gerakan. Karakter, outfit, dan lingkungan mengikuti brief "
+    "pengguna; yang disalin dari referensi hanya gerakannya, kecuali "
+    "pengguna meminta lain. Bila tidak ada referensi, gerakan disusun "
+    "dari brief. "
+    "Video bisu tanpa teks/subtitle kecuali "
+    "brief meminta lain."
 )
 
 SESSIONS = {}
